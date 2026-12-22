@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: brainobrain-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix backend
+    startCommand: node backend/server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MASTER_ADMIN_EMAIL
+        value: master@brainobrain.local
+      - key: MASTER_ADMIN_PASSWORD
+        sync: false
+      - key: CENTER_ADMIN_PASSWORD
+        sync: false
